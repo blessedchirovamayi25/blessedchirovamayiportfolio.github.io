@@ -705,7 +705,34 @@ footer span{
 #education { background:linear-gradient(135deg,#e4f2ef,#e5edf9); }
 #experience { background:linear-gradient(135deg,#f5ecdf,#e8edf6); }
 #skills { background:linear-gradient(135deg,#e5eafa,#e4f3f1); }
-#projects { background:linear-gradient(135deg,#e8eff8,#f3e9f4); }
+/* Projects — strong contrast for the 3D coverflow */
+#projects.coverflow-section {
+    background:
+        radial-gradient(circle at 15% 15%, #254b75 0, transparent 35%),
+        linear-gradient(135deg, #071426 0%, #102b46 52%, #251b4a 100%);
+    color: #ffffff;
+    overflow: hidden;
+}
+
+#projects.coverflow-section .section-title {
+    margin-bottom: 55px;
+}
+
+#projects.coverflow-section .section-title h2 {
+    color: #ffd27a;
+    font-size: 2.7rem;
+    font-weight: 800;
+    text-shadow: 0 3px 12px rgba(0,0,0,.35);
+}
+
+#projects.coverflow-section .section-title p {
+    color: #ffffff;
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.8;
+    max-width: 760px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.35);
+}
 #certificates { background:linear-gradient(135deg,#e9f0f7,#f7efe2); }
 #achievements { background:linear-gradient(135deg,#e3f1ef,#e9e9f7); }
 
@@ -1901,23 +1928,23 @@ practical impact.
 </div>
 
 
-<div class="connect-grid">
+<div class="connect-card">
 
-  <div class="connect-card">
-
-    <div class="icon">
-      <i class="fas fa-envelope"></i>
-    </div>
-
-    <h3>Email</h3>
-
-    <p>
-      <a href="mailto:blessedchirovamayi2004@gmail.com">
-        blessedchirovamayi2004@gmail.com
-      </a>
-    </p>
-
+  <div class="icon">
+    <i class="fas fa-envelope"></i>
   </div>
+
+  <h3>Email</h3>
+
+  <p>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=blessedchirovamayi2004@gmail.com"
+       target="_blank" rel="noopener"
+       class="connect-button">
+       <i class="fas fa-paper-plane"></i> Email Me
+    </a>
+  </p>
+
+</div>
 
   <div class="connect-card">
 
