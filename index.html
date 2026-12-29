@@ -516,7 +516,22 @@ header{
     transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
     box-shadow: 0 25px 45px rgba(0,0,0,.3);
 }
+/* Facebook card — fill the entire remaining row */
+.connect-card:last-child {
+    grid-column: 1 / -1;
+    width: 100%;
+}
 
+/* Keep the full-width Facebook card attractive */
+.connect-card:last-child:hover {
+    transform: translateY(-8px) rotateX(3deg);
+}
+
+@media (max-width: 650px) {
+    .connect-card:last-child {
+        grid-column: 1;
+    }
+}
 .connect-card .icon {
     font-size: 2.5rem;
     margin-bottom: 15px;
