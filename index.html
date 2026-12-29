@@ -872,6 +872,111 @@ footer span{
 }
 
 
+
+
+/* =========================================================
+   NEW PORTFOLIO FEATURES: 3D COVERFLOW, FILTER GRID,
+   LIGHTBOX, EVENTS GALLERY AND SERVICE FLIP CARDS
+========================================================= */
+
+.coverflow-section { background:linear-gradient(135deg,#07182d,#123c69); color:#fff; overflow:hidden; }
+.coverflow-section .section-title h2,
+.coverflow-section .section-title p { color:#fff; }
+.coverflow-wrap { position:relative; max-width:1100px; margin:auto; perspective:1200px; }
+.coverflow-track { position:relative; height:390px; display:flex; align-items:center; justify-content:center; transform-style:preserve-3d; touch-action:pan-y; }
+.coverflow-card {
+    position:absolute; width:min(62%,560px); min-height:310px; padding:30px;
+    border:1px solid rgba(255,255,255,.22); border-radius:20px;
+    background:linear-gradient(145deg,#fff,#eaf5ff); color:var(--dark);
+    box-shadow:0 22px 55px rgba(0,0,0,.32); transition:transform .55s ease,opacity .55s ease;
+    opacity:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between;
+}
+.coverflow-card h3 { color:var(--primary); font-size:1.45rem; margin:12px 0; }
+.coverflow-card p { color:var(--text); }
+.coverflow-card .cover-tag { color:#087eae; font-weight:bold; text-transform:uppercase; letter-spacing:1px; font-size:.78rem; }
+.coverflow-card.is-center { opacity:1; transform:translateX(0) translateZ(130px) rotateY(0); z-index:3; pointer-events:auto; }
+.coverflow-card.is-left { opacity:.72; transform:translateX(-68%) translateZ(-100px) rotateY(28deg) scale(.82); z-index:2; }
+.coverflow-card.is-right { opacity:.72; transform:translateX(68%) translateZ(-100px) rotateY(-28deg) scale(.82); z-index:2; }
+.coverflow-controls { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:18px; }
+.coverflow-controls button,.gallery-filter button {
+    border:0; border-radius:30px; padding:11px 20px; cursor:pointer; font-weight:bold;
+    background:var(--accent); color:white; transition:.25s;
+}
+.coverflow-controls button:hover,.gallery-filter button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+.coverflow-dots { display:flex; gap:8px; }
+.coverflow-dots button { width:9px; height:9px; padding:0; border-radius:50%; background:#9bb9d1; }
+.coverflow-dots button.active { background:#fff; transform:scale(1.35); }
+
+.project-gallery-section { background:#f5f8fc; }
+.gallery-filter { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 auto 30px; }
+.gallery-filter button { background:#dceaf4; color:var(--primary); }
+.gallery-filter button.active { background:var(--primary); color:#fff; }
+.all-projects-grid,.event-gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.gallery-item,.event-item {
+    background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden;
+    box-shadow:var(--shadow); transition:transform .25s,box-shadow .25s;
+}
+.gallery-item:hover,.event-item:hover { transform:translateY(-5px); box-shadow:0 16px 35px rgba(11,31,58,.16); }
+.gallery-item[hidden] { display:none; }
+.gallery-item img,.event-item img { width:100%; height:220px; object-fit:cover; cursor:zoom-in; background:#e8eef4; }
+.gallery-item .gallery-copy,.event-item .gallery-copy { padding:18px; }
+.gallery-item h3,.event-item h3 { color:var(--primary); margin-bottom:7px; font-size:1.05rem; }
+.gallery-item p,.event-item p { color:var(--text); font-size:.92rem; }
+.gallery-item a,.event-item a { display:inline-block; margin-top:10px; color:#0789bd; font-weight:bold; }
+.gallery-empty { text-align:center; color:var(--text); padding:25px; display:none; }
+
+.lightbox {
+    position:fixed; inset:0; z-index:3000; background:rgba(3,12,24,.92);
+    display:none; align-items:center; justify-content:center; padding:25px;
+}
+.lightbox.open { display:flex; }
+.lightbox img { max-width:min(92vw,1200px); max-height:82vh; object-fit:contain; border-radius:8px; }
+.lightbox-caption { position:absolute; bottom:20px; left:20px; right:20px; text-align:center; color:#fff; }
+.lightbox-close {
+    position:absolute; top:15px; right:22px; border:0; border-radius:50%; width:44px; height:44px;
+    font-size:1.8rem; color:#fff; background:rgba(255,255,255,.18); cursor:pointer;
+}
+
+.services-section { background:#eaf2f8; }
+.services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:25px; }
+.service-flip { min-height:280px; perspective:1000px; cursor:pointer; outline:none; }
+.service-flip-inner { position:relative; min-height:280px; height:100%; transform-style:preserve-3d; transition:transform .65s ease; }
+.service-flip:hover .service-flip-inner,.service-flip:focus .service-flip-inner,.service-flip.flipped .service-flip-inner { transform:rotateY(180deg); }
+.service-front,.service-back {
+    position:absolute; inset:0; backface-visibility:hidden; border-radius:16px; padding:30px;
+    display:flex; flex-direction:column; justify-content:center; box-shadow:var(--shadow);
+}
+.service-front { background:linear-gradient(145deg,#0b1f3a,#17618d); color:white; text-align:center; }
+.service-front .service-icon { font-size:2.6rem; margin-bottom:15px; }
+.service-front h3 { font-size:1.25rem; }
+.service-front p { color:#dceeff; margin-top:10px; }
+.service-back { background:#fff; color:var(--text); transform:rotateY(180deg); border:1px solid var(--border); }
+.service-back h3 { color:var(--primary); margin-bottom:12px; }
+.service-back ul { padding-left:20px; }
+.events-section { background:#fff; }
+.event-note { text-align:center; color:var(--text); max-width:800px; margin:-20px auto 30px; }
+
+@media(max-width:900px) {
+    .all-projects-grid,.event-gallery-grid { grid-template-columns:repeat(2,1fr); }
+    .services-grid { grid-template-columns:repeat(2,1fr); }
+    .coverflow-card { width:70%; }
+    .coverflow-card.is-left { transform:translateX(-58%) translateZ(-100px) rotateY(25deg) scale(.78); }
+    .coverflow-card.is-right { transform:translateX(58%) translateZ(-100px) rotateY(-25deg) scale(.78); }
+}
+@media(max-width:650px) {
+    .coverflow-track { height:360px; }
+    .coverflow-card { width:88%; min-height:290px; padding:22px; }
+    .coverflow-card.is-left { transform:translateX(-35%) translateZ(-120px) rotateY(18deg) scale(.72); opacity:.35; }
+    .coverflow-card.is-right { transform:translateX(35%) translateZ(-120px) rotateY(-18deg) scale(.72); opacity:.35; }
+    .all-projects-grid,.event-gallery-grid,.services-grid { grid-template-columns:1fr; }
+    .gallery-item img,.event-item img { height:240px; }
+    .coverflow-controls { flex-wrap:wrap; }
+}
+@media(prefers-reduced-motion:reduce) {
+    .coverflow-card,.service-flip-inner,.gallery-item,.event-item { transition:none; }
+}
+
+
 /* =========================================================
    END OF CSS
 ========================================================= */
@@ -906,6 +1011,9 @@ Blessed <span>Chirovamayi</span>
 <li><a href="#skills">Skills</a></li>
 
 <li><a href="#projects">Projects</a></li>
+<li><a href="#featured-projects">Featured</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#events">Events & Workshops</a></li>
 
 <li><a href="#manufacturing">Manufacturing</a></li>
 
@@ -1171,7 +1279,7 @@ practical development and exposure to organizational work.
 
 <a class="btn btn-primary"
 href="certifications/dr-op-bhalla-foundation-internship.pdf"
-target="_blank">
+target="_blank" rel="noopener">
 View Internship Certificate
 </a>
 
@@ -1326,73 +1434,43 @@ business and practical problem-solving skills.
 
 <div class="projects-grid">
 
-
 <div class="project-card">
-
 <div class="project-number">01</div>
-
-<h3>Canteen Management System</h3>
-
-<p>
-Development of a structured canteen management concept
-covering purchasing, production, selling, stock control
-and cash management.
-</p>
-
-<br>
-
-<p>
-The project focuses on improving business records,
-inventory visibility and operational control.
-</p>
-
+<h3>Bhora Mutambo – University Football Platform</h3>
+<p>Designed and developed a university football website application to bring football players together at Manav Rachna University. The platform supports club profiles, player information, fixtures, standings and football community engagement.</p>
 </div>
 
-
 <div class="project-card">
-
 <div class="project-number">02</div>
-
-<h3>Engineering & Data Skills Development</h3>
-
-<p>
-Continuous development of engineering and analytical
-skills through practical learning in Excel, data analysis,
-manufacturing and engineering applications.
-</p>
-
+<h3>MR FRRO Tracker – International Office Web & Mobile App</h3>
+<p>Developed a web and mobile application concept to support the university's International Office with tracking and maintaining international students' FRRO-related records, student details, document information and renewal follow-up. The application was designed for ongoing operational use; institutional adoption and operational continuity were outside my control.</p>
 </div>
 
-
 <div class="project-card">
-
 <div class="project-number">03</div>
-
-<h3>Professional Portfolio Website</h3>
-
-<p>
-Designed and developed a professional GitHub Pages portfolio
-to present my education, engineering skills, certificates,
-projects, achievements and professional development.
-</p>
-
+<h3>BITEBOX Takeaway & Braai Management System</h3>
+<p>Developed a web-based takeaway and braai business management system focused on day-to-day sales, purchasing, stock visibility and business operations.</p>
 </div>
-
 
 <div class="project-card">
-
 <div class="project-number">04</div>
-
-<h3>Manufacturing & Design Learning</h3>
-
-<p>
-Practical learning and development in manufacturing,
-additive manufacturing, composite design, engineering
-design and prototyping.
-</p>
-
+<h3>Python-Based Football Data Analysis</h3>
+<p>Collaborative Python for Data Science project analysing and visualising football club, match and line-up data using the Bhora Mutambo project.</p>
+<a href="Python for data science project.pdf" target="_blank" rel="noopener">View project report →</a>
 </div>
 
+<div class="project-card">
+<div class="project-number">05</div>
+<h3>GD&T – Flange Coupling Assembly</h3>
+<p>Group project involving the design and manufacturing analysis of a male and female flange coupling assembly using SolidWorks, applying geometric dimensioning and tolerancing principles.</p>
+<a href="GD&T Project .pdf" target="_blank" rel="noopener">View project report →</a>
+</div>
+
+<div class="project-card">
+<div class="project-number">06</div>
+<h3>Research – FDM and SLS 3D-Printed Components</h3>
+<p>Collaborative research investigating how process parameters influence dimensional accuracy, surface roughness and tensile strength of FDM- and SLS-printed components.</p>
+</div>
 
 </div>
 
@@ -1400,6 +1478,194 @@ design and prototyping.
 
 </section>
 
+
+<!-- =======================================================
+     FEATURED PROJECTS — 3D COVERFLOW
+======================================================= -->
+<section id="featured-projects" class="coverflow-section">
+<div class="container">
+<div class="section-title">
+<h2>Featured Projects</h2>
+<p>Explore selected software, engineering and research work. Drag or swipe left and right, or use the arrows.</p>
+</div>
+<div class="coverflow-wrap">
+<div class="coverflow-track" id="coverflowTrack" aria-label="Featured project carousel">
+<article class="coverflow-card">
+<div><span class="cover-tag">Software development · University community</span><h3>Bhora Mutambo</h3><p>A university football platform created to connect players, clubs and the campus football community at Manav Rachna University.</p></div>
+<strong>Web application · React · Supabase</strong>
+</article>
+<article class="coverflow-card">
+<div><span class="cover-tag">Web and mobile application</span><h3>MR FRRO Tracker</h3><p>An international-student record and FRRO tracking solution designed to support student information management and renewal follow-up for the university International Office.</p></div>
+<strong>Operational workflow · Student records</strong>
+</article>
+<article class="coverflow-card">
+<div><span class="cover-tag">Business systems</span><h3>BITEBOX Takeaway & Braai</h3><p>A web-based management system designed around takeaway and braai business operations, sales, purchasing and stock visibility.</p></div>
+<strong>Web application · Business operations</strong>
+</article>
+<article class="coverflow-card">
+<div><span class="cover-tag">Research · Additive manufacturing</span><h3>FDM and SLS Process Parameters</h3><p>Research into the influence of process parameters on dimensional accuracy, surface roughness and tensile strength of printed components.</p></div>
+<strong>Collaborative research paper</strong>
+</article>
+<article class="coverflow-card">
+<div><span class="cover-tag">Mechanical design · GD&T</span><h3>Flange Coupling Assembly</h3><p>Group design and manufacturing analysis of a male and female flange coupling assembly using SolidWorks.</p></div>
+<strong>SolidWorks · GD&T · Group project</strong>
+</article>
+<article class="coverflow-card">
+<div><span class="cover-tag">Python · Data science</span><h3>Football Data Analysis</h3><p>Python-based analysis and visualisation of football club, match and line-up data from the Bhora Mutambo project.</p></div>
+<strong>Python · Data analysis · Visualisation</strong>
+</article>
+</div>
+<div class="coverflow-controls">
+<button type="button" id="coverPrev" aria-label="Previous featured project">← Previous</button>
+<div class="coverflow-dots" id="coverDots" aria-label="Choose featured project"></div>
+<button type="button" id="coverNext" aria-label="Next featured project">Next →</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- =======================================================
+     ALL PROJECTS — FILTER GRID AND LIGHTBOX
+======================================================= -->
+<section id="all-projects" class="project-gallery-section">
+<div class="container">
+<div class="section-title">
+<h2>All Projects & Presentations</h2>
+<p>Browse project work and presentation photographs. Select a category to filter the gallery, then tap an image to view it larger.</p>
+</div>
+<div class="gallery-filter" role="group" aria-label="Filter project gallery">
+<button type="button" class="active" data-filter="all">All</button>
+<button type="button" data-filter="software">Software</button>
+<button type="button" data-filter="engineering">Engineering</button>
+<button type="button" data-filter="research">Research & Data</button>
+<button type="button" data-filter="presentation">Presentations</button>
+<button type="button" data-filter="personal">Personal</button>
+</div>
+<div class="all-projects-grid" id="allProjectsGrid">
+
+<article class="gallery-item" data-category="software">
+<img src="bhora mutambo presentation.jpeg" alt="Bhora Mutambo project presentation" loading="lazy">
+<div class="gallery-copy"><h3>Bhora Mutambo Presentation</h3><p>Presentation of the university football platform.</p></div>
+</article>
+<article class="gallery-item" data-category="software">
+<img src="Reborn Club under bhora muatmbo.jpeg" alt="Reborn Club under Bhora Mutambo" loading="lazy">
+<div class="gallery-copy"><h3>Reborn Club – Bhora Mutambo</h3><p>Club participation and community within the football platform.</p></div>
+</article>
+<article class="gallery-item" data-category="software">
+<img src="Project presentation.jpg" alt="Project presentation" loading="lazy">
+<div class="gallery-copy"><h3>Project Presentation</h3><p>Project development and presentation experience.</p></div>
+</article>
+<article class="gallery-item" data-category="engineering">
+<img src="GD& T project presentation.jpeg" alt="GD and T project presentation" loading="lazy">
+<div class="gallery-copy"><h3>GD&T Project Presentation</h3><p>Flange coupling design and manufacturing analysis.</p><a href="GD&T Project .pdf" target="_blank" rel="noopener">Open GD&T report →</a></div>
+</article>
+<article class="gallery-item" data-category="engineering">
+<img src="GD& T project presentation1.jpeg" alt="GD and T project presentation photograph" loading="lazy">
+<div class="gallery-copy"><h3>GD&T Project – Team Work</h3><p>Collaborative engineering design project.</p></div>
+</article>
+<article class="gallery-item" data-category="research">
+<img src="Project3 presentation.tiff" alt="Research or engineering project presentation" loading="lazy">
+<div class="gallery-copy"><h3>Project Presentation</h3><p>Academic project presentation. If TIFF does not display in a browser, retain the original and add a JPG copy for display.</p></div>
+</article>
+<article class="gallery-item" data-category="research">
+<img src="presentation4.jpeg" alt="Academic project presentation" loading="lazy">
+<div class="gallery-copy"><h3>Academic Presentation</h3><p>Collaborative project presentation.</p></div>
+</article>
+<article class="gallery-item" data-category="personal">
+<img src="My football Hobby at Bhora mutambo.jpeg" alt="Playing football at Bhora Mutambo" loading="lazy">
+<div class="gallery-copy"><h3>Football & Campus Life</h3><p>My interest in football and participation in the Bhora Mutambo community.</p></div>
+</article>
+<article class="gallery-item" data-category="personal">
+<img src="My hobby2.jpeg" alt="Motorbike riding hobby" loading="lazy">
+<div class="gallery-copy"><h3>Motorcycling</h3><p>A personal interest in motorbikes and riding.</p></div>
+</article>
+<article class="gallery-item" data-category="presentation">
+<img src="Workshop team mates.jpeg" alt="Workshop team mates" loading="lazy">
+<div class="gallery-copy"><h3>Workshop Team</h3><p>Learning, collaboration and teamwork with friends.</p></div>
+</article>
+</div>
+<p class="gallery-empty" id="galleryEmpty">No items in this category yet.</p>
+</div>
+</section>
+
+<!-- =======================================================
+     SERVICES — 3D FLIP CARDS
+======================================================= -->
+<section id="services" class="services-section">
+<div class="container">
+<div class="section-title">
+<h2>What I Can Help Build</h2>
+<p>Explore my developing capabilities. Hover over a card on desktop or tap it on a phone to flip it.</p>
+</div>
+<div class="services-grid">
+<div class="service-flip" tabindex="0" role="button" aria-label="Flip web application development card">
+<div class="service-flip-inner">
+<div class="service-front"><div class="service-icon">💻</div><h3>Web Application Development</h3><p>Tap or hover to explore</p></div>
+<div class="service-back"><h3>Web Applications</h3><ul><li>Responsive website interfaces</li><li>React-based applications</li><li>Database-connected workflows</li><li>Business and community platforms</li></ul></div>
+</div></div>
+<div class="service-flip" tabindex="0" role="button" aria-label="Flip mobile application development card">
+<div class="service-flip-inner">
+<div class="service-front"><div class="service-icon">📱</div><h3>Mobile App Solutions</h3><p>Tap or hover to explore</p></div>
+<div class="service-back"><h3>Mobile Applications</h3><ul><li>Mobile-friendly interfaces</li><li>Student and record tracking concepts</li><li>Operational workflow support</li><li>Cross-platform app development</li></ul></div>
+</div></div>
+<div class="service-flip" tabindex="0" role="button" aria-label="Flip data analysis card">
+<div class="service-flip-inner">
+<div class="service-front"><div class="service-icon">📊</div><h3>Data Analysis & Visualisation</h3><p>Tap or hover to explore</p></div>
+<div class="service-back"><h3>Data & Insights</h3><ul><li>Python data analysis</li><li>Data cleaning and organisation</li><li>Charts and visualisation</li><li>Excel and Power BI learning</li></ul></div>
+</div></div>
+<div class="service-flip" tabindex="0" role="button" aria-label="Flip engineering design card">
+<div class="service-flip-inner">
+<div class="service-front"><div class="service-icon">⚙️</div><h3>Engineering Design</h3><p>Tap or hover to explore</p></div>
+<div class="service-back"><h3>Engineering Design</h3><ul><li>SolidWorks design projects</li><li>Mechanical component modelling</li><li>GD&T project application</li><li>Manufacturing analysis</li></ul></div>
+</div></div>
+<div class="service-flip" tabindex="0" role="button" aria-label="Flip business systems card">
+<div class="service-flip-inner">
+<div class="service-front"><div class="service-icon">🧾</div><h3>Business Management Systems</h3><p>Tap or hover to explore</p></div>
+<div class="service-back"><h3>Business Systems</h3><ul><li>Sales and purchasing workflows</li><li>Inventory visibility</li><li>Operational record keeping</li><li>Business process improvement</li></ul></div>
+</div></div>
+<div class="service-flip" tabindex="0" role="button" aria-label="Flip collaborative projects card">
+<div class="service-flip-inner">
+<div class="service-front"><div class="service-icon">🤝</div><h3>Collaborative Projects</h3><p>Tap or hover to explore</p></div>
+<div class="service-back"><h3>Team Collaboration</h3><ul><li>Research and technical documentation</li><li>Project presentations</li><li>Team-based problem solving</li><li>Continuous learning</li></ul></div>
+</div></div>
+</div>
+</div>
+</section>
+
+<!-- =======================================================
+     WORKSHOPS, ALUMNI & EVENTS
+======================================================= -->
+<section id="events" class="events-section">
+<div class="container">
+<div class="section-title">
+<h2>Workshops, Alumni & University Events</h2>
+<p>Technical exposure, industry interaction, professional learning and collaboration at Manav Rachna University and beyond.</p>
+</div>
+<p class="event-note">The images below use the exact filenames supplied. Keep these files in the same folder as index.html, or update the paths if you store them in a subfolder.</p>
+<div class="event-gallery-grid">
+<article class="event-item"><img src="CAD-CAE.jpeg" alt="CAD CAE workshop poster" loading="lazy"><div class="gallery-copy"><h3>CAD–CAE Workshop</h3><p>Engineering design, analysis and simulation workshop.</p></div></article>
+<article class="event-item"><img src="Chassis Design Workshop.jpeg" alt="Chassis Design Workshop poster" loading="lazy"><div class="gallery-copy"><h3>Chassis Design Workshop</h3><p>Exposure to chassis design and motorsport engineering.</p></div></article>
+<article class="event-item"><img src="Enterprenuership Awareness Programme.jpeg" alt="Entrepreneurship Awareness Programme poster" loading="lazy"><div class="gallery-copy"><h3>Entrepreneurship Awareness Programme</h3><p>Entrepreneurship awareness and innovation.</p></div></article>
+<article class="event-item"><img src="IDEATHON.jpeg" alt="Ideathon at universities poster" loading="lazy"><div class="gallery-copy"><h3>IDEATHON – Shift 2.0</h3><p>Innovation and idea development for automotive applications.</p></div></article>
+<article class="event-item"><img src="Power of engineering stimulation.jpeg" alt="Power of engineering simulation webinar poster" loading="lazy"><div class="gallery-copy"><h3>Power of Engineering Simulation</h3><p>Cadence CFD webinar and engineering simulation exposure.</p></div></article>
+<article class="event-item"><img src="Revelance of Enginneering Technology.jpeg" alt="Relevance of engineering knowledge alumni lecture poster" loading="lazy"><div class="gallery-copy"><h3>Relevance of Engineering Knowledge</h3><p>Alumni guest lecture on engineering knowledge across sectors.</p></div></article>
+<article class="event-item"><img src="solar to storage.jpeg" alt="Solar to storage alumni lecture poster" loading="lazy"><div class="gallery-copy"><h3>Solar to Storage</h3><p>Industry insights on solar, BESS and smart energy.</p></div></article>
+<article class="event-item"><img src="The New Mechanical Frontier.jpeg" alt="The New Mechanical Frontier alumni lecture poster" loading="lazy"><div class="gallery-copy"><h3>The New Mechanical Frontier</h3><p>Career pathways and industry expectations for future engineers.</p></div></article>
+<article class="event-item"><img src="Enterprenuership Awareness Programme.HEIC" alt="Entrepreneurship Awareness Programme event photograph" loading="lazy"><div class="gallery-copy"><h3>Entrepreneurship Programme</h3><p>Event participation photograph.</p></div></article>
+<article class="event-item"><img src="Project presentation1.HEIC" alt="Project presentation photograph" loading="lazy"><div class="gallery-copy"><h3>Project Presentation</h3><p>Academic project presentation experience.</p></div></article>
+<article class="event-item"><img src="Deans awards.jpeg" alt="Dean's awards" loading="lazy"><div class="gallery-copy"><h3>Dean's Awards</h3><p>Academic recognition and university milestone.</p></div></article>
+<article class="event-item"><img src="Visit to IIT Dehli.jpeg" alt="Visit to IIT Delhi" loading="lazy"><div class="gallery-copy"><h3>Visit to IIT Delhi</h3><p>Exposure to student projects and engineering work.</p></div></article>
+<article class="event-item"><img src="IIT Dehli visit.jpeg" alt="IIT Delhi visit" loading="lazy"><div class="gallery-copy"><h3>IIT Delhi Visit</h3><p>Learning from other students' projects and presentations.</p></div></article>
+<article class="event-item"><img src="Workshop team mates.jpeg" alt="Workshop team mates" loading="lazy"><div class="gallery-copy"><h3>Workshop Team Mates</h3><p>Collaboration and friendship during technical learning.</p></div></article>
+</div>
+</div>
+</section>
+
+<div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-label="Image preview">
+<button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button>
+<img id="lightboxImage" src="" alt="">
+<div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
 
 <!-- =======================================================
      MANUFACTURING PRACTICES — 2 × 2
@@ -1505,43 +1771,43 @@ Mechanical Engineering, Manufacturing & Design
 
 <div class="certificate-card">
 <h3>01. Practical Engineering</h3>
-<a href="certifications/practical-engineering.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/practical-engineering.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>02. Additive Manufacturing: Optimizing 3D Prints</h3>
-<a href="certifications/additive-manufacturing-optimizing-3d-prints.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/additive-manufacturing-optimizing-3d-prints.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>03. Advanced Manufacturing: Driving the Next Industrial Revolution</h3>
-<a href="certifications/advanced-manufacturing-driving-the-next-industrial-revolution.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/advanced-manufacturing-driving-the-next-industrial-revolution.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>04. Composite Design and Manufacturing</h3>
-<a href="certifications/Composite-Design-and-Manufacturing.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/Composite-Design-and-Manufacturing.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>05. 3D Design & Dynamics</h3>
-<a href="certifications/3d-design-and-dynamics.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/3d-design-and-dynamics.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>06. AutoCAD Mechanical Essential Training</h3>
-<a href="certifications/autocad-mechanical-essential-training.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/autocad-mechanical-essential-training.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>07. Design Thinking: Prototyping</h3>
-<a href="certifications/design-thinking-prototyping.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/design-thinking-prototyping.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
@@ -1562,85 +1828,85 @@ Excel, Microsoft & Data
 
 <div class="certificate-card">
 <h3>08. Excel for Engineering Professionals</h3>
-<a href="certifications/excel-for-engineering-professionals.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/excel-for-engineering-professionals.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>09. Excel: Modeling Tips and Tricks</h3>
-<a href="certifications/excel-modeling-tips-and-tricks.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/excel-modeling-tips-and-tricks.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>10. Python in Excel: Getting Started with Data Analysis</h3>
-<a href="certifications/python-in-excel-data-analysis.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/python-in-excel-data-analysis.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>11. Excel Challenges</h3>
-<a href="certifications/excel-challenges.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/excel-challenges.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>12. Excel for Investment Professionals</h3>
-<a href="certifications/excel-for-investment-professionals.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/excel-for-investment-professionals.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>13. Excel for Project Management</h3>
-<a href="certifications/excel-for-project-management.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/excel-for-project-management.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>14. Excel: Market Research Strategies</h3>
-<a href="certifications/excel-market-research-strategies.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/excel-market-research-strategies.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>15. Learning Excel Desktop (Microsoft 365)</h3>
-<a href="certifications/learning-excel-desktop.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/learning-excel-desktop.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>16. Microsoft Office Specialist: Excel Associate</h3>
-<a href="certifications/microsoft-office-specialist-excel-associate.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/microsoft-office-specialist-excel-associate.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>17. Microsoft Excel to Power BI</h3>
-<a href="certifications/microsoft-excel-to-power-bi.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/microsoft-excel-to-power-bi.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>18. Microsoft 365 Copilot Quick Tips</h3>
-<a href="certifications/microsoft-365-copilot-quick-tips.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/microsoft-365-copilot-quick-tips.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>19. Introduction to Snowflake for Devs, Data Scientists & Data Engineers</h3>
-<a href="certifications/introduction-to-snowflake.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/introduction-to-snowflake.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>20. Introduction to Analytics Engineering</h3>
-<a href="certifications/introduction-to-analytics-engineering.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/introduction-to-analytics-engineering.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>21. Future Proof Your Career in AI and Data</h3>
-<a href="certifications/future-proof-career-in-ai-and-data.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/future-proof-career-in-ai-and-data.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
@@ -1661,79 +1927,79 @@ Supply Chain, Operations & Management
 
 <div class="certificate-card">
 <h3>22. Inventory Management Foundations</h3>
-<a href="certifications/inventory-management-foundations.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/inventory-management-foundations.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>23. Supply Chain Foundations – Sales and Operations</h3>
-<a href="certifications/supply-chain-foundations-sales-operations.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/supply-chain-foundations-sales-operations.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>24. Supply Chain Beyond the Basics: Information Systems</h3>
-<a href="certifications/supply-chain-information-systems.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/supply-chain-information-systems.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>25. Analysis and Reporting for Supply Chain Management</h3>
-<a href="certifications/supply-chain-analysis-reporting.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/supply-chain-analysis-reporting.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>26. Business Analysis Foundations: Business Process Modeling</h3>
-<a href="certifications/business-analysis-process-modeling.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/business-analysis-process-modeling.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>27. Management Essentials</h3>
-<a href="certifications/management-essentials.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/management-essentials.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>28. Product Management: Customer Development</h3>
-<a href="certifications/product-management-customer-development.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/product-management-customer-development.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>29. Consulting Foundations</h3>
-<a href="certifications/consulting-foundations.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/consulting-foundations.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>30. The 45-Minute Business Plan</h3>
-<a href="certifications/45-minute-business-plan.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/45-minute-business-plan.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>31. Small Business Secrets</h3>
-<a href="certifications/small-business-secrets.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/small-business-secrets.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>32. Decision Making Strategies</h3>
-<a href="certifications/decision-making-strategies.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/decision-making-strategies.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>33. Conducting a SWOT Analysis</h3>
-<a href="certifications/conducting-swot-analysis.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/conducting-swot-analysis.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>34. Innoskill</h3>
-<a href="certifications/innoskill.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/innoskill.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
@@ -1754,43 +2020,43 @@ Business, Communication & Technology
 
 <div class="certificate-card">
 <h3>35. FDP Online Session</h3>
-<a href="certifications/fdp-online-session.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/fdp-online-session.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>36. Data-Driven Product Research and Design</h3>
-<a href="certifications/data-driven-product-research-design.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/data-driven-product-research-design.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>37. A Guide to Understanding Financial Statements</h3>
-<a href="certifications/understanding-financial-statements.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/understanding-financial-statements.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>38. Effective Listening</h3>
-<a href="certifications/effective-listening.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/effective-listening.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>39. Communicating with Confidence</h3>
-<a href="certifications/communicating-with-confidence.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/communicating-with-confidence.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>40. Crisis Communication</h3>
-<a href="certifications/crisis-communication.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/crisis-communication.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
 <div class="certificate-card">
 <h3>41. React: Creating and Hosting a Full-Stack Site</h3>
-<a href="certifications/react-full-stack-site.pdf" target="_blank">View Certificate →</a>
+<a href="certifications/react-full-stack-site.pdf" target="_blank" rel="noopener">View Certificate →</a>
 </div>
 
 
@@ -1840,7 +2106,7 @@ Recognized as a Top Performer in Larsen & Toubro.
 
 <a class="btn btn-primary"
 href="certifications/larsen-toubro-top-performer.pdf"
-target="_blank">
+target="_blank" rel="noopener">
 View Certificate
 </a>
 
@@ -1862,7 +2128,7 @@ the first semester.
 
 <a class="btn btn-primary"
 href="certifications/deans-list.pdf"
-target="_blank">
+target="_blank" rel="noopener">
 View Certificate
 </a>
 
@@ -1884,7 +2150,7 @@ Innoskill.
 
 <a class="btn btn-primary"
 href="certifications/innoskill.pdf"
-target="_blank">
+target="_blank" rel="noopener">
 View Certificate
 </a>
 
@@ -1906,7 +2172,7 @@ Programme session.
 
 <a class="btn btn-primary"
 href="certifications/fdp-online-session.pdf"
-target="_blank">
+target="_blank" rel="noopener">
 View Certificate
 </a>
 
@@ -1927,7 +2193,7 @@ Completed learning in 3D Design & Dynamics.
 
 <a class="btn btn-primary"
 href="certifications/3d-design-dynamics.pdf"
-target="_blank">
+target="_blank" rel="noopener">
 View Certificate
 </a>
 
@@ -2813,7 +3079,7 @@ Email Me
 
 <p>
 <a href="https://wa.me/263787509802"
-target="_blank">
+target="_blank" rel="noopener">
 +263 787 509 802
 </a>
 </p>
@@ -2829,7 +3095,7 @@ target="_blank">
 
 <p>
 <a href="https://in.linkedin.com/in/blessed-chirovamayi-906b203b5/"
-target="_blank">
+target="_blank" rel="noopener">
 View LinkedIn Profile
 </a>
 </p>
@@ -2845,7 +3111,7 @@ View LinkedIn Profile
 
 <p>
 <a href="https://www.facebook.com/bless-chirovamayi.9"
-target="_blank">
+target="_blank" rel="noopener">
 View Facebook Profile
 </a>
 </p>
@@ -2876,6 +3142,93 @@ Mechanical Engineering | Manufacturing & Automation
 
 </footer>
    
+
+<script>
+/* 3D coverflow: arrows, dots, drag and touch swipe */
+(() => {
+  const track = document.getElementById("coverflowTrack");
+  if (!track) return;
+  const cards = [...track.querySelectorAll(".coverflow-card")];
+  const dots = document.getElementById("coverDots");
+  let current = 0, startX = 0, dragging = false;
+  const render = () => {
+    cards.forEach((card, index) => {
+      card.classList.remove("is-center", "is-left", "is-right");
+      if (index === current) card.classList.add("is-center");
+      else if (index === (current - 1 + cards.length) % cards.length) card.classList.add("is-left");
+      else if (index === (current + 1) % cards.length) card.classList.add("is-right");
+    });
+    [...dots.children].forEach((dot, index) => dot.classList.toggle("active", index === current));
+  };
+  cards.forEach((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button"; dot.setAttribute("aria-label", `Show featured project ${index + 1}`);
+    dot.addEventListener("click", () => { current = index; render(); });
+    dots.appendChild(dot);
+  });
+  document.getElementById("coverPrev")?.addEventListener("click", () => { current = (current - 1 + cards.length) % cards.length; render(); });
+  document.getElementById("coverNext")?.addEventListener("click", () => { current = (current + 1) % cards.length; render(); });
+  track.addEventListener("pointerdown", event => { startX = event.clientX; dragging = true; });
+  track.addEventListener("pointerup", event => {
+    if (!dragging) return;
+    const delta = event.clientX - startX; dragging = false;
+    if (Math.abs(delta) > 45) current = delta < 0 ? (current + 1) % cards.length : (current - 1 + cards.length) % cards.length;
+    render();
+  });
+  track.addEventListener("pointercancel", () => { dragging = false; });
+  render();
+})();
+
+/* Filter the project gallery */
+(() => {
+  const buttons = document.querySelectorAll(".gallery-filter button");
+  const items = document.querySelectorAll("#allProjectsGrid .gallery-item");
+  const empty = document.getElementById("galleryEmpty");
+  buttons.forEach(button => button.addEventListener("click", () => {
+    buttons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    const filter = button.dataset.filter;
+    let visible = 0;
+    items.forEach(item => {
+      const show = filter === "all" || item.dataset.category === filter;
+      item.hidden = !show;
+      if (show) visible++;
+    });
+    if (empty) empty.style.display = visible ? "none" : "block";
+  }));
+})();
+
+/* Reusable image lightbox for project and event photos */
+(() => {
+  const lightbox = document.getElementById("imageLightbox");
+  const preview = document.getElementById("lightboxImage");
+  const caption = document.getElementById("lightboxCaption");
+  const close = () => { lightbox.classList.remove("open"); preview.src = ""; };
+  document.querySelectorAll(".gallery-item img, .event-item img").forEach(img => {
+    img.addEventListener("click", () => {
+      preview.src = img.currentSrc || img.src;
+      preview.alt = img.alt;
+      caption.textContent = img.alt;
+      lightbox.classList.add("open");
+    });
+    img.addEventListener("error", () => { img.dataset.loadError = "true"; });
+  });
+  document.getElementById("lightboxClose")?.addEventListener("click", close);
+  lightbox?.addEventListener("click", event => { if (event.target === lightbox) close(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") close(); });
+})();
+
+/* Tap-to-flip service cards on touch devices */
+document.querySelectorAll(".service-flip").forEach(card => {
+  card.addEventListener("click", () => card.classList.toggle("flipped"));
+  card.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault(); card.classList.toggle("flipped");
+    }
+  });
+});
+</script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <script src="review.js"></script>
