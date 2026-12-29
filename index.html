@@ -473,51 +473,118 @@ header{
     color:var(--text);
 }
 
-/* =========================================================
-   LET'S CONNECT — 2 × 2
-========================================================= */
 
-.connect-grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:25px;
-    max-width:850px;
-    margin:auto;
+/* =========================================
+   LET'S CONNECT — INTERACTIVE 3D CARDS
+========================================= */
+
+.connect-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+    max-width: 950px;
+    margin: auto;
+    perspective: 1200px;
 }
 
-.connect-card{
-    background:white;
-    padding:30px;
-    border-radius:15px;
-    box-shadow:var(--shadow);
-    border:1px solid var(--border);
-    text-align:center;
-    transition:0.3s;
+.connect-card {
+    position: relative;
+    background: linear-gradient(145deg, #153b58, #29245a);
+    padding: 32px 24px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,.2);
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 15px 35px rgba(0,0,0,.2);
+    transform-style: preserve-3d;
+    transition: transform .45s ease, box-shadow .45s ease;
 }
 
-.connect-card:hover{
-    transform:translateY(-5px);
+.connect-card:nth-child(2) {
+    background: linear-gradient(145deg, #075e54, #123c69);
 }
 
-.connect-card .icon{
-    font-size:2rem;
-    margin-bottom:12px;
+.connect-card:nth-child(3) {
+    background: linear-gradient(145deg, #173e70, #315c91);
 }
 
-.connect-card h3{
-    color:var(--primary);
-    margin-bottom:8px;
+.connect-card:nth-child(4) {
+    background: linear-gradient(145deg, #713b65, #34306c);
 }
 
-.connect-card p{
-    color:var(--text);
-    word-break:break-word;
+.connect-card:hover {
+    transform: translateY(-10px) rotateX(5deg) rotateY(-5deg);
+    box-shadow: 0 25px 45px rgba(0,0,0,.3);
 }
 
-.connect-card a{
-    color:var(--accent);
-    font-weight:bold;
+.connect-card .icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: #ffd166;
+    transform: translateZ(25px);
 }
+
+.connect-card h3 {
+    color: #ffd166;
+    margin-bottom: 15px;
+    transform: translateZ(20px);
+}
+
+.connect-card p {
+    color: #edf5ff;
+    margin: 12px 0;
+}
+
+.connect-button {
+    display: inline-block;
+    margin: 7px 4px;
+    padding: 12px 20px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #00b8a9, #2878d0);
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: .92rem;
+    transition: transform .3s ease, box-shadow .3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,.2);
+}
+
+.connect-button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 10px 22px rgba(0,0,0,.3);
+}
+
+.connect-button.call-button {
+    background: linear-gradient(135deg, #f59e0b, #ea580c);
+}
+
+.connect-button.whatsapp-button {
+    background: linear-gradient(135deg, #16a34a, #059669);
+}
+
+.connect-button.linkedin-button {
+    background: linear-gradient(135deg, #0966c2, #164e91);
+}
+
+.connect-button.facebook-button {
+    background: linear-gradient(135deg, #1877f2, #334bc0);
+}
+
+@media (max-width: 650px) {
+    .connect-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .connect-card {
+        padding: 26px 18px;
+    }
+
+    .connect-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
 
 
 /* =========================================================
@@ -1928,75 +1995,100 @@ practical impact.
 </div>
 
 
-<div class="connect-card">
 
-  <div class="icon">
-    <i class="fas fa-envelope"></i>
-  </div>
+<div class="connect-grid">
 
-  <h3>Email</h3>
+  <!-- EMAIL -->
+  <div class="connect-card">
+    <div class="icon">
+      <i class="fas fa-envelope"></i>
+    </div>
 
-  <p>
-    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=blessedchirovamayi2004@gmail.com"
-       target="_blank" rel="noopener"
-       class="connect-button">
+    <h3>Email</h3>
+    <p>Let's discuss opportunities, projects and ideas.</p>
+
+    <a class="connect-button"
+       href="https://mail.google.com/mail/?view=cm&fs=1&to=blessedchirovamayi2004@gmail.com"
+       target="_blank" rel="noopener">
        <i class="fas fa-paper-plane"></i> Email Me
     </a>
-  </p>
+  </div>
 
-</div>
 
+  <!-- INDIA PHONE -->
   <div class="connect-card">
+    <div class="icon">
+      <i class="fas fa-phone-volume"></i>
+    </div>
 
+    <h3>Call or WhatsApp</h3>
+    <p>India: +91 9217860824</p>
+
+    <a class="connect-button call-button"
+       href="tel:+919217860824">
+       <i class="fas fa-phone"></i> Call Me
+    </a>
+
+    <a class="connect-button whatsapp-button"
+       href="https://wa.me/919217860824"
+       target="_blank" rel="noopener">
+       <i class="fab fa-whatsapp"></i> WhatsApp
+    </a>
+  </div>
+
+
+  <!-- ZIMBABWE PHONE -->
+  <div class="connect-card">
     <div class="icon">
       <i class="fab fa-whatsapp"></i>
     </div>
 
-<h3>WhatsApp</h3>
+    <h3>WhatsApp Only</h3>
+    <p>Zimbabwe: +263 787 509 802</p>
 
-<p>
-<a href="https://wa.me/263787509802"
-target="_blank" rel="noopener">
-+263 787 509 802
-</a>
-</p>
+    <a class="connect-button whatsapp-button"
+       href="https://wa.me/263787509802"
+       target="_blank" rel="noopener">
+       <i class="fab fa-whatsapp"></i> WhatsApp Me
+    </a>
+  </div>
+
+
+  <!-- LINKEDIN -->
+  <div class="connect-card">
+    <div class="icon">
+      <i class="fab fa-linkedin"></i>
+    </div>
+
+    <h3>LinkedIn</h3>
+    <p>Connect with me professionally.</p>
+
+    <a class="connect-button linkedin-button"
+       href="https://in.linkedin.com/in/blessed-chirovamayi-906b203b5/"
+       target="_blank" rel="noopener">
+       <i class="fab fa-linkedin"></i> View LinkedIn Profile
+    </a>
+  </div>
+
+
+  <!-- FACEBOOK -->
+  <div class="connect-card">
+    <div class="icon">
+      <i class="fab fa-facebook"></i>
+    </div>
+
+    <h3>Facebook</h3>
+    <p>Let's connect and stay in touch.</p>
+
+    <a class="connect-button facebook-button"
+       href="https://www.facebook.com/bless-chirovamayi.9"
+       target="_blank" rel="noopener">
+       <i class="fab fa-facebook"></i> View Facebook Profile
+    </a>
+  </div>
 
 </div>
 
-
-<div class="connect-card">
-
-<div class="icon"> </div>
-
-<h3>LinkedIn</h3>
-
-<p>
-<a href="https://in.linkedin.com/in/blessed-chirovamayi-906b203b5/"
-target="_blank" rel="noopener">
-View LinkedIn Profile
-</a>
-</p>
-
-</div>
-
-
-<div class="connect-card">
-
-<div class="icon"> </div>
-
-<h3> Facebook </h3>
-
-<p>
-<a href="https://www.facebook.com/bless-chirovamayi.9"
-target="_blank" rel="noopener">
-View Facebook Profile
-</a>
-</p>
-
-</div>
-
-
-</div>
 
 </div>
 
