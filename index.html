@@ -1,18 +1,18 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+< !DOCTYPE html >
+    <html lang="en">
+        <head>
+            <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Blessed Chirovamayi | B.Tech Mechanical Engineering Portfolio</title>
+                    <title>Blessed Chirovamayi | B.Tech Mechanical Engineering Portfolio</title>
 
-<meta name="description" content="Professional portfolio of Blessed Chirovamayi, a Mechanical Engineering student specializing in Manufacturing and Automation.">
-<meta name="author" content="Blessed Chirovamayi">
+                    <meta name="description" content="Professional portfolio of Blessed Chirovamayi, a Mechanical Engineering student specializing in Manufacturing and Automation.">
+                        <meta name="author" content="Blessed Chirovamayi">
 
-<style>
+                            <style>
 
 /* =========================================================
-   GLOBAL
+                                GLOBAL
 ========================================================= */
 
 *{
@@ -821,6 +821,24 @@ footer span{
 /* =========================================================
    END OF CSS
 ========================================================= */
+
+
+/* Interactive 3D India certificate map */
+.india-map-section{background:radial-gradient(circle at 15% 10%,#e2f2ff 0,transparent 34%),linear-gradient(135deg,#f4f8fc,#e8eef7)}
+.india-map-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:38px;align-items:center}
+.india-map-stage{perspective:1100px;min-height:560px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(145deg,#071b35,#123e67);box-shadow:0 24px 55px rgba(8,28,55,.2)}
+.india-map-glow{position:absolute;width:360px;height:360px;border-radius:50%;background:#00a8e8;filter:blur(100px);opacity:.22}
+.india-map-card{width:min(90%,510px);height:510px;position:relative;transform:rotateX(8deg) rotateY(-10deg);transform-style:preserve-3d;border:1px solid rgba(255,255,255,.2);border-radius:24px;background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.025));box-shadow:22px 28px 0 rgba(0,0,0,.12),0 28px 60px rgba(0,0,0,.24);transition:transform .35s ease}
+.india-map-card:hover{transform:rotateX(2deg) rotateY(-3deg) translateY(-5px)}
+.india-map-topline{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;color:#d9efff;font-size:.65rem;letter-spacing:1.4px;font-weight:800}
+.india-outline{position:absolute;height:420px;width:370px;max-width:90%;left:50%;top:48%;transform:translate(-50%,-50%) translateZ(18px);filter:drop-shadow(12px 16px 5px rgba(0,0,0,.25))}
+.india-pin{position:absolute;z-index:3;width:48px;height:48px;border:1px solid rgba(255,255,255,.75);border-radius:50%;background:#00a8e8;color:#fff;font-weight:800;cursor:pointer;box-shadow:0 8px 0 #07527a,0 13px 22px rgba(0,0,0,.3);transform:translateZ(42px);transition:.2s}
+.india-pin:hover,.india-pin:focus-visible{transform:translateY(-7px) translateZ(52px) scale(1.12);background:#ff9f43;outline:3px solid rgba(255,255,255,.5)}
+.india-pin span{position:absolute;inset:7px;border:1px solid rgba(255,255,255,.5);border-radius:50%}.india-pin b{position:relative;font-size:.8rem}
+.pin-north{left:54%;top:22%}.pin-west{left:29%;top:45%}.pin-central{left:55%;top:51%}.pin-south{left:46%;top:72%}
+.india-map-caption{position:absolute;bottom:20px;left:0;right:0;text-align:center;color:#d9efff;font-size:.67rem;font-weight:800;letter-spacing:2px}.india-map-caption i{display:inline-block;width:5px;height:5px;margin:0 9px 2px;border-radius:50%;background:#ffb347}
+.india-map-info{padding:34px;border-radius:22px;background:#fff;box-shadow:var(--shadow);border:1px solid var(--border)}.map-kicker{color:var(--accent);font-weight:800;font-size:.72rem;letter-spacing:1.5px}.india-map-info h3{font-size:1.8rem;color:var(--primary);margin:13px 0}.india-map-info p{color:var(--text);margin-bottom:22px}.map-info-stat{display:flex;align-items:center;gap:13px;padding:17px 0;margin-bottom:20px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.map-info-stat strong{font-size:2rem;color:var(--accent)}.map-info-stat span{color:var(--text);font-size:.9rem}.india-map-info small{display:block;color:#687586;margin-top:22px;line-height:1.5}
+@media(max-width:760px){.india-map-layout{grid-template-columns:1fr}.india-map-stage{min-height:490px}.india-map-card{height:445px;width:92%}.india-outline{height:365px}.india-map-info{padding:25px}}
 
 </style>
 </head>
@@ -1838,6 +1856,46 @@ Business, Communication & Technology
 
 
 <!-- =======================================================
+     INTERACTIVE 3D INDIA CERTIFICATE MAP
+======================================================= -->
+<section id="indiaCertificateMap" class="india-map-section">
+  <div class="container">
+    <div class="section-title">
+      <h2>Interactive 3D India Certificate Map</h2>
+      <p>Explore the learning themes behind my 41 professional certificates. Select a marker to explore a certificate collection.</p>
+    </div>
+    <div class="india-map-layout">
+      <div class="india-map-stage" aria-label="Illustrative three-dimensional map of India with interactive learning-category markers">
+        <div class="india-map-glow"></div>
+        <div class="india-map-card">
+          <div class="india-map-topline"><span>MY LEARNING JOURNEY</span><span>INDIA • 3D VIEW</span></div>
+          <svg class="india-outline" viewBox="0 0 420 470" role="img" aria-label="Stylised outline of India">
+            <defs><linearGradient id="indiaFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="0.52" stop-color="#ffffff"/><stop offset="1" stop-color="#42b883"/></linearGradient></defs>
+            <path d="M139 22 L174 31 193 49 221 53 238 76 264 86 275 112 302 124 310 151 291 171 303 194 285 214 295 239 276 255 270 283 250 303 245 333 224 357 213 389 195 430 178 406 169 378 151 355 145 328 126 306 117 280 98 259 91 232 74 212 82 188 70 164 87 143 86 118 105 101 105 78 124 65 Z" fill="url(#indiaFill)" stroke="#e8f4ff" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M139 22 L174 31 193 49 221 53 238 76 264 86 275 112 302 124 310 151" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="2"/>
+            <path d="M82 188 L110 199 139 194 164 212 191 208 216 225 246 219 285 214 M98 259 L130 247 159 263 188 252 218 269 250 303 M126 306 L154 290 181 310 213 298 245 333" fill="none" stroke="#0d4770" stroke-opacity=".35" stroke-width="2" stroke-dasharray="5 6"/>
+            <path d="M178 406 L195 430 213 389" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <button class="india-pin pin-north" data-map="engineering" aria-label="Explore engineering and manufacturing certificates"><span></span><b>01</b></button>
+          <button class="india-pin pin-west" data-map="data" aria-label="Explore Excel and data certificates"><span></span><b>02</b></button>
+          <button class="india-pin pin-central" data-map="operations" aria-label="Explore supply chain and management certificates"><span></span><b>03</b></button>
+          <button class="india-pin pin-south" data-map="business" aria-label="Explore business, communication and technology certificates"><span></span><b>04</b></button>
+          <div class="india-map-caption">41 CERTIFICATES <i></i> CONTINUOUS LEARNING</div>
+        </div>
+      </div>
+      <aside class="india-map-info" aria-live="polite">
+        <span class="map-kicker">SELECT A MAP MARKER</span>
+        <h3 id="mapInfoTitle">A broad foundation of skills</h3>
+        <p id="mapInfoText">Choose one of the numbered markers on the map to explore the related certificate category and open its certificates below.</p>
+        <div class="map-info-stat"><strong id="mapInfoCount">41</strong><span>certificates in this portfolio</span></div>
+        <a class="btn btn-primary" href="#certificates">Explore all 41 certificates</a>
+        <small>Map markers are an interactive visual index of learning themes, not the physical locations where certificates were issued.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- =======================================================
      ACHIEVEMENTS — 3 × 2
 ======================================================= -->
 
@@ -2125,7 +2183,7 @@ Mechanical Engineering | Manufacturing & Automation
 </p>
 
 </footer>
-   
+
 
 <script>
 /* Interactive CSS 3D coverflow: buttons, dots, pointer drag, swipe and keyboard */
@@ -2233,6 +2291,31 @@ document.querySelectorAll(".service-flip").forEach(card => {
     }
   });
 });
+</script>
+
+
+<script>
+/* Interactive India map: each marker highlights an existing certificate category. */
+(() => {
+  const details = {
+    engineering: { title: "Mechanical Engineering, Manufacturing & Design", text: "Explore practical engineering, additive manufacturing, advanced manufacturing, composite design, 3D design, AutoCAD Mechanical and design thinking.", count: "07", target: "certificates" },
+    data: { title: "Excel, Microsoft & Data", text: "Explore Excel for engineering, modelling, Python in Excel, Microsoft Office, Power BI, Copilot, Snowflake, analytics engineering and AI-focused learning.", count: "14", target: "certificates" },
+    operations: { title: "Supply Chain, Operations & Management", text: "Explore inventory, supply chain systems, reporting, business analysis, management, product management, consulting and business planning.", count: "13", target: "certificates" },
+    business: { title: "Business, Communication & Technology", text: "Explore professional development, product research and design, financial statements, effective listening, confident communication, crisis communication and React.", count: "07", target: "certificates" }
+  };
+  const title = document.getElementById("mapInfoTitle");
+  const text = document.getElementById("mapInfoText");
+  const count = document.getElementById("mapInfoCount");
+  document.querySelectorAll(".india-pin").forEach(pin => pin.addEventListener("click", () => {
+    const item = details[pin.dataset.map];
+    if (!item) return;
+    document.querySelectorAll(".india-pin").forEach(p => p.classList.remove("selected"));
+    pin.classList.add("selected");
+    title.textContent = item.title;
+    text.textContent = item.text;
+    count.textContent = item.count;
+  }));
+})();
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
