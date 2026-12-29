@@ -879,82 +879,63 @@ footer span{
    LIGHTBOX, EVENTS GALLERY AND SERVICE FLIP CARDS
 ========================================================= */
 
-.coverflow-section { background:linear-gradient(135deg,#07182d,#123c69); color:#fff; overflow:hidden; }
-.coverflow-section .section-title h2,
-.coverflow-section .section-title p { color:#fff; }
-.coverflow-wrap { position:relative; max-width:1100px; margin:auto; perspective:1200px; }
-.coverflow-track { position:relative; height:390px; display:flex; align-items:center; justify-content:center; transform-style:preserve-3d; touch-action:pan-y; }
-.coverflow-card {
-    position:absolute; width:min(62%,560px); min-height:310px; padding:30px;
-    border:1px solid rgba(255,255,255,.22); border-radius:20px;
-    background:linear-gradient(145deg,#fff,#eaf5ff); color:var(--dark);
-    box-shadow:0 22px 55px rgba(0,0,0,.32); transition:transform .55s ease,opacity .55s ease;
-    opacity:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between;
-}
-.coverflow-card h3 { color:var(--primary); font-size:1.45rem; margin:12px 0; }
-.coverflow-card p { color:var(--text); }
-.coverflow-card .cover-tag { color:#087eae; font-weight:bold; text-transform:uppercase; letter-spacing:1px; font-size:.78rem; }
-.coverflow-card.is-center { opacity:1; transform:translateX(0) translateZ(130px) rotateY(0); z-index:3; pointer-events:auto; }
-.coverflow-card.is-left { opacity:.72; transform:translateX(-68%) translateZ(-100px) rotateY(28deg) scale(.82); z-index:2; }
-.coverflow-card.is-right { opacity:.72; transform:translateX(68%) translateZ(-100px) rotateY(-28deg) scale(.82); z-index:2; }
+/* Rich colour palette: midnight navy, teal, violet and warm amber */
+.coverflow-section { background:radial-gradient(circle at 15% 15%,#254b75 0,transparent 35%),linear-gradient(135deg,#071426 0%,#102b46 52%,#251b4a 100%); color:#fff; overflow:hidden; }
+.coverflow-section .section-title h2,.coverflow-section .section-title p { color:#f4f7ff; }
+.coverflow-wrap { position:relative; max-width:1100px; margin:auto; perspective:1500px; }
+.coverflow-track { position:relative; height:410px; display:flex; align-items:center; justify-content:center; transform-style:preserve-3d; touch-action:pan-y; user-select:none; cursor:grab; }
+.coverflow-track.is-dragging { cursor:grabbing; }
+.coverflow-card { position:absolute; width:min(62%,560px); min-height:320px; padding:32px; border:1px solid rgba(255,255,255,.2); border-radius:22px; color:#f7fbff; background:linear-gradient(145deg,rgba(24,66,96,.98),rgba(43,36,91,.98)); box-shadow:0 24px 60px rgba(0,0,0,.42); transition:transform .58s cubic-bezier(.2,.75,.25,1),opacity .58s ease,filter .58s ease; opacity:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; backface-visibility:hidden; }
+.coverflow-card:nth-child(2n) { background:linear-gradient(145deg,#174f59,#173b62); }
+.coverflow-card:nth-child(3n) { background:linear-gradient(145deg,#5a315e,#26366b); }
+.coverflow-card h3 { color:#fff; font-size:1.55rem; margin:13px 0; }
+.coverflow-card p { color:#dce9f7; }
+.coverflow-card strong { color:#ffd27a; }
+.coverflow-card .cover-tag { color:#79e2d1; font-weight:bold; text-transform:uppercase; letter-spacing:1px; font-size:.78rem; }
+.coverflow-card.is-center { opacity:1; transform:translateX(0) translateZ(150px) rotateY(0) scale(1); z-index:3; pointer-events:auto; filter:saturate(1.1); }
+.coverflow-card.is-left { opacity:.76; transform:translateX(-70%) translateZ(-130px) rotateY(32deg) scale(.8); z-index:2; }
+.coverflow-card.is-right { opacity:.76; transform:translateX(70%) translateZ(-130px) rotateY(-32deg) scale(.8); z-index:2; }
 .coverflow-controls { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:18px; }
-.coverflow-controls button,.gallery-filter button {
-    border:0; border-radius:30px; padding:11px 20px; cursor:pointer; font-weight:bold;
-    background:var(--accent); color:white; transition:.25s;
-}
-.coverflow-controls button:hover,.gallery-filter button:hover { transform:translateY(-2px); filter:brightness(1.08); }
+.coverflow-controls button,.gallery-filter button { border:1px solid rgba(255,255,255,.18); border-radius:30px; padding:11px 20px; cursor:pointer; font-weight:bold; background:linear-gradient(135deg,#0caeaa,#3569c8); color:white; transition:.25s; }
+.coverflow-controls button:hover,.gallery-filter button:hover { transform:translateY(-2px); filter:brightness(1.12); }
 .coverflow-dots { display:flex; gap:8px; }
-.coverflow-dots button { width:9px; height:9px; padding:0; border-radius:50%; background:#9bb9d1; }
-.coverflow-dots button.active { background:#fff; transform:scale(1.35); }
-
-.project-gallery-section { background:#f5f8fc; }
+.coverflow-dots button { width:9px; height:9px; padding:0; border-radius:50%; background:#8098b5; border:0; }
+.coverflow-dots button.active { background:#ffd27a; transform:scale(1.45); }
+.project-gallery-section { background:linear-gradient(145deg,#e7f0fa,#dce8f4 55%,#eee8fa); }
 .gallery-filter { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 auto 30px; }
-.gallery-filter button { background:#dceaf4; color:var(--primary); }
-.gallery-filter button.active { background:var(--primary); color:#fff; }
+.gallery-filter button { background:#294b70; color:#f7fbff; border:1px solid #496d91; }
+.gallery-filter button.active { background:linear-gradient(135deg,#d18a28,#a94d65); color:#fff; }
 .all-projects-grid,.event-gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
-.gallery-item,.event-item {
-    background:#fff; border:1px solid var(--border); border-radius:14px; overflow:hidden;
-    box-shadow:var(--shadow); transition:transform .25s,box-shadow .25s;
-}
-.gallery-item:hover,.event-item:hover { transform:translateY(-5px); box-shadow:0 16px 35px rgba(11,31,58,.16); }
+.gallery-item,.event-item { background:linear-gradient(150deg,#fff,#edf4fb); border:1px solid #c8d8e8; border-radius:16px; overflow:hidden; box-shadow:0 12px 30px rgba(18,45,75,.13); transition:transform .25s,box-shadow .25s; }
+.gallery-item:hover,.event-item:hover { transform:translateY(-6px); box-shadow:0 18px 38px rgba(18,45,75,.2); }
 .gallery-item[hidden] { display:none; }
-.gallery-item img,.event-item img { width:100%; height:220px; object-fit:cover; cursor:zoom-in; background:#e8eef4; }
+.gallery-item img,.event-item img { width:100%; height:220px; object-fit:cover; cursor:zoom-in; background:#d5e1ec; }
 .gallery-item .gallery-copy,.event-item .gallery-copy { padding:18px; }
-.gallery-item h3,.event-item h3 { color:var(--primary); margin-bottom:7px; font-size:1.05rem; }
-.gallery-item p,.event-item p { color:var(--text); font-size:.92rem; }
-.gallery-item a,.event-item a { display:inline-block; margin-top:10px; color:#0789bd; font-weight:bold; }
-.gallery-empty { text-align:center; color:var(--text); padding:25px; display:none; }
-
-.lightbox {
-    position:fixed; inset:0; z-index:3000; background:rgba(3,12,24,.92);
-    display:none; align-items:center; justify-content:center; padding:25px;
-}
+.gallery-item h3,.event-item h3 { color:#183b5d; margin-bottom:7px; font-size:1.05rem; }
+.gallery-item p,.event-item p { color:#4d6175; font-size:.92rem; }
+.gallery-item a,.event-item a { display:inline-block; margin-top:10px; color:#087f91; font-weight:bold; }
+.gallery-empty { text-align:center; color:#425a72; padding:25px; display:none; }
+.lightbox { position:fixed; inset:0; z-index:3000; background:rgba(3,12,24,.94); display:none; align-items:center; justify-content:center; padding:25px; }
 .lightbox.open { display:flex; }
-.lightbox img { max-width:min(92vw,1200px); max-height:82vh; object-fit:contain; border-radius:8px; }
+.lightbox img { max-width:min(92vw,1200px); max-height:82vh; object-fit:contain; border-radius:10px; box-shadow:0 20px 70px rgba(0,0,0,.5); }
 .lightbox-caption { position:absolute; bottom:20px; left:20px; right:20px; text-align:center; color:#fff; }
-.lightbox-close {
-    position:absolute; top:15px; right:22px; border:0; border-radius:50%; width:44px; height:44px;
-    font-size:1.8rem; color:#fff; background:rgba(255,255,255,.18); cursor:pointer;
-}
-
-.services-section { background:#eaf2f8; }
+.lightbox-close { position:absolute; top:15px; right:22px; border:0; border-radius:50%; width:44px; height:44px; font-size:1.8rem; color:#fff; background:rgba(255,255,255,.18); cursor:pointer; }
+.services-section { background:linear-gradient(135deg,#142d49,#26375f 55%,#3c2857); }
+.services-section .section-title h2,.services-section .section-title p { color:#f6f8ff; }
 .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:25px; }
-.service-flip { min-height:280px; perspective:1000px; cursor:pointer; outline:none; }
-.service-flip-inner { position:relative; min-height:280px; height:100%; transform-style:preserve-3d; transition:transform .65s ease; }
+.service-flip { min-height:280px; perspective:1100px; cursor:pointer; outline:none; }
+.service-flip-inner { position:relative; min-height:280px; height:100%; transform-style:preserve-3d; transition:transform .7s cubic-bezier(.2,.75,.25,1); }
 .service-flip:hover .service-flip-inner,.service-flip:focus .service-flip-inner,.service-flip.flipped .service-flip-inner { transform:rotateY(180deg); }
-.service-front,.service-back {
-    position:absolute; inset:0; backface-visibility:hidden; border-radius:16px; padding:30px;
-    display:flex; flex-direction:column; justify-content:center; box-shadow:var(--shadow);
-}
-.service-front { background:linear-gradient(145deg,#0b1f3a,#17618d); color:white; text-align:center; }
+.service-front,.service-back { position:absolute; inset:0; backface-visibility:hidden; border-radius:18px; padding:30px; display:flex; flex-direction:column; justify-content:center; box-shadow:0 18px 40px rgba(0,0,0,.24); }
+.service-front { background:linear-gradient(145deg,#087e8b,#2452a0 60%,#603c8c); color:white; text-align:center; border:1px solid rgba(255,255,255,.16); }
 .service-front .service-icon { font-size:2.6rem; margin-bottom:15px; }
 .service-front h3 { font-size:1.25rem; }
-.service-front p { color:#dceeff; margin-top:10px; }
-.service-back { background:#fff; color:var(--text); transform:rotateY(180deg); border:1px solid var(--border); }
-.service-back h3 { color:var(--primary); margin-bottom:12px; }
+.service-front p { color:#d9f4ff; margin-top:10px; }
+.service-back { background:linear-gradient(145deg,#fff2d7,#e4edff); color:#34465c; transform:rotateY(180deg); border:1px solid #d7ddec; }
+.service-back h3 { color:#173b5d; margin-bottom:12px; }
 .service-back ul { padding-left:20px; }
-.events-section { background:#fff; }
-.event-note { text-align:center; color:var(--text); max-width:800px; margin:-20px auto 30px; }
+.events-section { background:linear-gradient(145deg,#f4eaf4,#e4eff8 60%,#e0f2ef); }
+.event-note { text-align:center; color:#4c6074; max-width:800px; margin:-20px auto 30px; }
 
 @media(max-width:900px) {
     .all-projects-grid,.event-gallery-grid { grid-template-columns:repeat(2,1fr); }
@@ -976,6 +957,20 @@ footer span{
     .coverflow-card,.service-flip-inner,.gallery-item,.event-item { transition:none; }
 }
 
+
+
+/* Navigation and section accents — avoid repetitive plain-white panels */
+.navbar { background:linear-gradient(100deg,#102b46,#1c3d62); border:1px solid rgba(255,255,255,.08); box-shadow:0 8px 26px rgba(5,20,38,.18); }
+.nav-links a { color:#e8f3ff; }
+.nav-links a:hover { color:#ffd27a; }
+.section-title h2 { color:#173b5d; }
+#about { background:linear-gradient(135deg,#e7f1fa,#f0eafa); }
+#education { background:linear-gradient(135deg,#e4f2ef,#e5edf9); }
+#experience { background:linear-gradient(135deg,#f5ecdf,#e8edf6); }
+#skills { background:linear-gradient(135deg,#e5eafa,#e4f3f1); }
+#projects { background:linear-gradient(135deg,#e8eff8,#f3e9f4); }
+#certificates { background:linear-gradient(135deg,#e9f0f7,#f7efe2); }
+#achievements { background:linear-gradient(135deg,#e3f1ef,#e9e9f7); }
 
 /* =========================================================
    END OF CSS
@@ -1463,7 +1458,7 @@ business and practical problem-solving skills.
 <div class="project-number">05</div>
 <h3>GD&T – Flange Coupling Assembly</h3>
 <p>Group project involving the design and manufacturing analysis of a male and female flange coupling assembly using SolidWorks, applying geometric dimensioning and tolerancing principles.</p>
-<a href="GD&T Project .pdf" target="_blank" rel="noopener">View project report →</a>
+<a href="certifications/GD&T Project .pdf" target="_blank" rel="noopener">View project report →</a>
 </div>
 
 <div class="project-card">
@@ -1544,43 +1539,43 @@ business and practical problem-solving skills.
 <div class="all-projects-grid" id="allProjectsGrid">
 
 <article class="gallery-item" data-category="software">
-<img src="bhora mutambo presentation.jpeg" alt="Bhora Mutambo project presentation" loading="lazy">
+<img src="certifications/bhora mutambo presentation.jpeg" alt="Bhora Mutambo project presentation" loading="lazy">
 <div class="gallery-copy"><h3>Bhora Mutambo Presentation</h3><p>Presentation of the university football platform.</p></div>
 </article>
 <article class="gallery-item" data-category="software">
-<img src="Reborn Club under bhora muatmbo.jpeg" alt="Reborn Club under Bhora Mutambo" loading="lazy">
+<img src="certifications/Reborn Club under bhora muatmbo.jpeg" alt="Reborn Club under Bhora Mutambo" loading="lazy">
 <div class="gallery-copy"><h3>Reborn Club – Bhora Mutambo</h3><p>Club participation and community within the football platform.</p></div>
 </article>
 <article class="gallery-item" data-category="software">
-<img src="Project presentation.jpg" alt="Project presentation" loading="lazy">
+<img src="certifications/Project presentation.jpg" alt="Project presentation" loading="lazy">
 <div class="gallery-copy"><h3>Project Presentation</h3><p>Project development and presentation experience.</p></div>
 </article>
 <article class="gallery-item" data-category="engineering">
-<img src="GD& T project presentation.jpeg" alt="GD and T project presentation" loading="lazy">
-<div class="gallery-copy"><h3>GD&T Project Presentation</h3><p>Flange coupling design and manufacturing analysis.</p><a href="GD&T Project .pdf" target="_blank" rel="noopener">Open GD&T report →</a></div>
+<img src="certifications/GD& T project presentation.jpeg" alt="GD and T project presentation" loading="lazy">
+<div class="gallery-copy"><h3>GD&T Project Presentation</h3><p>Flange coupling design and manufacturing analysis.</p><a href="certifications/GD&T Project .pdf" target="_blank" rel="noopener">Open GD&T report →</a></div>
 </article>
 <article class="gallery-item" data-category="engineering">
-<img src="GD& T project presentation1.jpeg" alt="GD and T project presentation photograph" loading="lazy">
+<img src="certifications/GD& T project presentation1.jpeg" alt="GD and T project presentation photograph" loading="lazy">
 <div class="gallery-copy"><h3>GD&T Project – Team Work</h3><p>Collaborative engineering design project.</p></div>
 </article>
 <article class="gallery-item" data-category="research">
-<img src="Project3 presentation.tiff" alt="Research or engineering project presentation" loading="lazy">
+<img src="certifications/Project3 presentation.tiff" alt="Research or engineering project presentation" loading="lazy">
 <div class="gallery-copy"><h3>Project Presentation</h3><p>Academic project presentation. If TIFF does not display in a browser, retain the original and add a JPG copy for display.</p></div>
 </article>
 <article class="gallery-item" data-category="research">
-<img src="presentation4.jpeg" alt="Academic project presentation" loading="lazy">
+<img src="certifications/presentation4.jpeg" alt="Academic project presentation" loading="lazy">
 <div class="gallery-copy"><h3>Academic Presentation</h3><p>Collaborative project presentation.</p></div>
 </article>
 <article class="gallery-item" data-category="personal">
-<img src="My football Hobby at Bhora mutambo.jpeg" alt="Playing football at Bhora Mutambo" loading="lazy">
+<img src="certifications/My football Hobby at Bhora mutambo.jpeg" alt="Playing football at Bhora Mutambo" loading="lazy">
 <div class="gallery-copy"><h3>Football & Campus Life</h3><p>My interest in football and participation in the Bhora Mutambo community.</p></div>
 </article>
 <article class="gallery-item" data-category="personal">
-<img src="My hobby2.jpeg" alt="Motorbike riding hobby" loading="lazy">
+<img src="certifications/My hobby2.jpeg" alt="Motorbike riding hobby" loading="lazy">
 <div class="gallery-copy"><h3>Motorcycling</h3><p>A personal interest in motorbikes and riding.</p></div>
 </article>
 <article class="gallery-item" data-category="presentation">
-<img src="Workshop team mates.jpeg" alt="Workshop team mates" loading="lazy">
+<img src="certifications/Workshop team mates.jpeg" alt="Workshop team mates" loading="lazy">
 <div class="gallery-copy"><h3>Workshop Team</h3><p>Learning, collaboration and teamwork with friends.</p></div>
 </article>
 </div>
@@ -1641,22 +1636,22 @@ business and practical problem-solving skills.
 <h2>Workshops, Alumni & University Events</h2>
 <p>Technical exposure, industry interaction, professional learning and collaboration at Manav Rachna University and beyond.</p>
 </div>
-<p class="event-note">The images below use the exact filenames supplied. Keep these files in the same folder as index.html, or update the paths if you store them in a subfolder.</p>
+<p class="event-note">All event and project photographs are stored in the GitHub certifications folder. Keep the filenames exactly as shown; the image paths below already point to certifications/.</p>
 <div class="event-gallery-grid">
-<article class="event-item"><img src="CAD-CAE.jpeg" alt="CAD CAE workshop poster" loading="lazy"><div class="gallery-copy"><h3>CAD–CAE Workshop</h3><p>Engineering design, analysis and simulation workshop.</p></div></article>
-<article class="event-item"><img src="Chassis Design Workshop.jpeg" alt="Chassis Design Workshop poster" loading="lazy"><div class="gallery-copy"><h3>Chassis Design Workshop</h3><p>Exposure to chassis design and motorsport engineering.</p></div></article>
-<article class="event-item"><img src="Enterprenuership Awareness Programme.jpeg" alt="Entrepreneurship Awareness Programme poster" loading="lazy"><div class="gallery-copy"><h3>Entrepreneurship Awareness Programme</h3><p>Entrepreneurship awareness and innovation.</p></div></article>
-<article class="event-item"><img src="IDEATHON.jpeg" alt="Ideathon at universities poster" loading="lazy"><div class="gallery-copy"><h3>IDEATHON – Shift 2.0</h3><p>Innovation and idea development for automotive applications.</p></div></article>
-<article class="event-item"><img src="Power of engineering stimulation.jpeg" alt="Power of engineering simulation webinar poster" loading="lazy"><div class="gallery-copy"><h3>Power of Engineering Simulation</h3><p>Cadence CFD webinar and engineering simulation exposure.</p></div></article>
-<article class="event-item"><img src="Revelance of Enginneering Technology.jpeg" alt="Relevance of engineering knowledge alumni lecture poster" loading="lazy"><div class="gallery-copy"><h3>Relevance of Engineering Knowledge</h3><p>Alumni guest lecture on engineering knowledge across sectors.</p></div></article>
-<article class="event-item"><img src="solar to storage.jpeg" alt="Solar to storage alumni lecture poster" loading="lazy"><div class="gallery-copy"><h3>Solar to Storage</h3><p>Industry insights on solar, BESS and smart energy.</p></div></article>
-<article class="event-item"><img src="The New Mechanical Frontier.jpeg" alt="The New Mechanical Frontier alumni lecture poster" loading="lazy"><div class="gallery-copy"><h3>The New Mechanical Frontier</h3><p>Career pathways and industry expectations for future engineers.</p></div></article>
-<article class="event-item"><img src="Enterprenuership Awareness Programme.HEIC" alt="Entrepreneurship Awareness Programme event photograph" loading="lazy"><div class="gallery-copy"><h3>Entrepreneurship Programme</h3><p>Event participation photograph.</p></div></article>
-<article class="event-item"><img src="Project presentation1.HEIC" alt="Project presentation photograph" loading="lazy"><div class="gallery-copy"><h3>Project Presentation</h3><p>Academic project presentation experience.</p></div></article>
-<article class="event-item"><img src="Deans awards.jpeg" alt="Dean's awards" loading="lazy"><div class="gallery-copy"><h3>Dean's Awards</h3><p>Academic recognition and university milestone.</p></div></article>
-<article class="event-item"><img src="Visit to IIT Dehli.jpeg" alt="Visit to IIT Delhi" loading="lazy"><div class="gallery-copy"><h3>Visit to IIT Delhi</h3><p>Exposure to student projects and engineering work.</p></div></article>
-<article class="event-item"><img src="IIT Dehli visit.jpeg" alt="IIT Delhi visit" loading="lazy"><div class="gallery-copy"><h3>IIT Delhi Visit</h3><p>Learning from other students' projects and presentations.</p></div></article>
-<article class="event-item"><img src="Workshop team mates.jpeg" alt="Workshop team mates" loading="lazy"><div class="gallery-copy"><h3>Workshop Team Mates</h3><p>Collaboration and friendship during technical learning.</p></div></article>
+<article class="event-item"><img src="certifications/CAD-CAE.jpeg" alt="CAD CAE workshop poster" loading="lazy"><div class="gallery-copy"><h3>CAD–CAE Workshop</h3><p>Engineering design, analysis and simulation workshop.</p></div></article>
+<article class="event-item"><img src="certifications/Chassis Design Workshop.jpeg" alt="Chassis Design Workshop poster" loading="lazy"><div class="gallery-copy"><h3>Chassis Design Workshop</h3><p>Exposure to chassis design and motorsport engineering.</p></div></article>
+<article class="event-item"><img src="certifications/Enterprenuership Awareness Programme.jpeg" alt="Entrepreneurship Awareness Programme poster" loading="lazy"><div class="gallery-copy"><h3>Entrepreneurship Awareness Programme</h3><p>Entrepreneurship awareness and innovation.</p></div></article>
+<article class="event-item"><img src="certifications/IDEATHON.jpeg" alt="Ideathon at universities poster" loading="lazy"><div class="gallery-copy"><h3>IDEATHON – Shift 2.0</h3><p>Innovation and idea development for automotive applications.</p></div></article>
+<article class="event-item"><img src="certifications/Power of engineering stimulation.jpeg" alt="Power of engineering simulation webinar poster" loading="lazy"><div class="gallery-copy"><h3>Power of Engineering Simulation</h3><p>Cadence CFD webinar and engineering simulation exposure.</p></div></article>
+<article class="event-item"><img src="certifications/Revelance of Enginneering Technology.jpeg" alt="Relevance of engineering knowledge alumni lecture poster" loading="lazy"><div class="gallery-copy"><h3>Relevance of Engineering Knowledge</h3><p>Alumni guest lecture on engineering knowledge across sectors.</p></div></article>
+<article class="event-item"><img src="certifications/solar to storage.jpeg" alt="Solar to storage alumni lecture poster" loading="lazy"><div class="gallery-copy"><h3>Solar to Storage</h3><p>Industry insights on solar, BESS and smart energy.</p></div></article>
+<article class="event-item"><img src="certifications/The New Mechanical Frontier.jpeg" alt="The New Mechanical Frontier alumni lecture poster" loading="lazy"><div class="gallery-copy"><h3>The New Mechanical Frontier</h3><p>Career pathways and industry expectations for future engineers.</p></div></article>
+<article class="event-item"><img src="certifications/Enterprenuership Awareness Programme.HEIC" alt="Entrepreneurship Awareness Programme event photograph" loading="lazy"><div class="gallery-copy"><h3>Entrepreneurship Programme</h3><p>Event participation photograph.</p></div></article>
+<article class="event-item"><img src="certifications/Project presentation1.HEIC" alt="Project presentation photograph" loading="lazy"><div class="gallery-copy"><h3>Project Presentation</h3><p>Academic project presentation experience.</p></div></article>
+<article class="event-item"><img src="certifications/Deans awards.jpeg" alt="Dean's awards" loading="lazy"><div class="gallery-copy"><h3>Dean's Awards</h3><p>Academic recognition and university milestone.</p></div></article>
+<article class="event-item"><img src="certifications/Visit to IIT Dehli.jpeg" alt="Visit to IIT Delhi" loading="lazy"><div class="gallery-copy"><h3>Visit to IIT Delhi</h3><p>Exposure to student projects and engineering work.</p></div></article>
+<article class="event-item"><img src="certifications/IIT Dehli visit.jpeg" alt="IIT Delhi visit" loading="lazy"><div class="gallery-copy"><h3>IIT Delhi Visit</h3><p>Learning from other students' projects and presentations.</p></div></article>
+<article class="event-item"><img src="certifications/Workshop team mates.jpeg" alt="Workshop team mates" loading="lazy"><div class="gallery-copy"><h3>Workshop Team Mates</h3><p>Collaboration and friendship during technical learning.</p></div></article>
 </div>
 </div>
 </section>
@@ -3144,38 +3139,60 @@ Mechanical Engineering | Manufacturing & Automation
    
 
 <script>
-/* 3D coverflow: arrows, dots, drag and touch swipe */
+/* Interactive CSS 3D coverflow: buttons, dots, pointer drag, swipe and keyboard */
 (() => {
   const track = document.getElementById("coverflowTrack");
   if (!track) return;
   const cards = [...track.querySelectorAll(".coverflow-card")];
   const dots = document.getElementById("coverDots");
-  let current = 0, startX = 0, dragging = false;
+  if (!cards.length || !dots) return;
+  let current = 0, startX = 0, dragging = false, pointerId = null;
   const render = () => {
     cards.forEach((card, index) => {
       card.classList.remove("is-center", "is-left", "is-right");
+      const left = (current - 1 + cards.length) % cards.length;
+      const right = (current + 1) % cards.length;
       if (index === current) card.classList.add("is-center");
-      else if (index === (current - 1 + cards.length) % cards.length) card.classList.add("is-left");
-      else if (index === (current + 1) % cards.length) card.classList.add("is-right");
+      else if (index === left) card.classList.add("is-left");
+      else if (index === right) card.classList.add("is-right");
+      card.setAttribute("aria-hidden", index === current ? "false" : "true");
+      card.tabIndex = index === current ? 0 : -1;
     });
-    [...dots.children].forEach((dot, index) => dot.classList.toggle("active", index === current));
+    [...dots.children].forEach((dot, index) => {
+      dot.classList.toggle("active", index === current);
+      dot.setAttribute("aria-current", index === current ? "true" : "false");
+    });
   };
+  const go = direction => { current = (current + direction + cards.length) % cards.length; render(); };
   cards.forEach((_, index) => {
     const dot = document.createElement("button");
-    dot.type = "button"; dot.setAttribute("aria-label", `Show featured project ${index + 1}`);
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Show featured project ${index + 1}`);
     dot.addEventListener("click", () => { current = index; render(); });
     dots.appendChild(dot);
   });
-  document.getElementById("coverPrev")?.addEventListener("click", () => { current = (current - 1 + cards.length) % cards.length; render(); });
-  document.getElementById("coverNext")?.addEventListener("click", () => { current = (current + 1) % cards.length; render(); });
-  track.addEventListener("pointerdown", event => { startX = event.clientX; dragging = true; });
-  track.addEventListener("pointerup", event => {
-    if (!dragging) return;
-    const delta = event.clientX - startX; dragging = false;
-    if (Math.abs(delta) > 45) current = delta < 0 ? (current + 1) % cards.length : (current - 1 + cards.length) % cards.length;
-    render();
+  document.getElementById("coverPrev")?.addEventListener("click", () => go(-1));
+  document.getElementById("coverNext")?.addEventListener("click", () => go(1));
+  track.addEventListener("pointerdown", event => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    startX = event.clientX; dragging = true; pointerId = event.pointerId;
+    track.classList.add("is-dragging");
+    track.setPointerCapture?.(pointerId);
   });
-  track.addEventListener("pointercancel", () => { dragging = false; });
+  track.addEventListener("pointerup", event => {
+    if (!dragging || event.pointerId !== pointerId) return;
+    const delta = event.clientX - startX;
+    dragging = false; track.classList.remove("is-dragging");
+    if (Math.abs(delta) > 45) go(delta < 0 ? 1 : -1);
+    pointerId = null;
+  });
+  const cancelDrag = () => { dragging = false; pointerId = null; track.classList.remove("is-dragging"); };
+  track.addEventListener("pointercancel", cancelDrag);
+  track.addEventListener("lostpointercapture", cancelDrag);
+  track.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") { event.preventDefault(); go(-1); }
+    if (event.key === "ArrowRight") { event.preventDefault(); go(1); }
+  });
   render();
 })();
 
